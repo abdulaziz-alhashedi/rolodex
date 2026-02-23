@@ -2,7 +2,6 @@ import 'dart:collection';
 import 'package:flutter/cupertino.dart';
 import 'contact.dart';
 
-
 class ContactGroupsPage extends StatelessWidget {
   const ContactGroupsPage({super.key});
 
@@ -10,14 +9,10 @@ class ContactGroupsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return const CupertinoPageScaffold(
       backgroundColor: CupertinoColors.extraLightBackgroundGray,
-      child: Center(
-        child: Text('Contact Groups will go here'),
-      ),
+      child: Center(child: Text('Contact Groups will go here')),
     );
   }
 }
-
-
 
 class ContactGroup {
   factory ContactGroup({
@@ -44,8 +39,8 @@ class ContactGroup {
     this.permanent = false,
     String? title,
     List<Contact>? contacts,
-  })  : title = title ?? label,
-        _contacts = contacts ?? const <Contact>[];
+  }) : title = title ?? label,
+       _contacts = contacts ?? const <Contact>[];
 
   final int id;
   final bool permanent;
@@ -55,8 +50,18 @@ class ContactGroup {
 
   List<Contact> get contacts => _contacts;
 
+  AlphabetizedContactMap get alphabetizedContacts {
+    final AlphabetizedContactMap map = AlphabetizedContactMap();
+    for (final contact in _contacts) {
+      final initial = contact.lastName[0].toUpperCase();
+      map.putIfAbsent(initial, () => <Contact>[]).add(contact);
+    }
+    return map;
+  }
+
   // ... ContactGroup class from above
 }
+
 typedef AlphabetizedContactMap = SplayTreeMap<String, List<Contact>>;
 
 /// Sorts a list of contacts alphabetically by
@@ -105,9 +110,6 @@ List<ContactGroup> generateSeedData() {
   return [allPhone, friends, work];
 }
 
-
-
-
 // ...
 
 class ContactGroupsModel {
@@ -127,4 +129,3 @@ class ContactGroupsModel {
     _listsNotifier.dispose();
   }
 }
-
